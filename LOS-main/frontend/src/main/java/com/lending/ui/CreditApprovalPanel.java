@@ -23,11 +23,7 @@ public class CreditApprovalPanel extends UiPanel {
 
         JPanel north = new JPanel(new BorderLayout(10, 8));
         north.setOpaque(false);
-        JPanel header = new JPanel(new BorderLayout());
-        header.setOpaque(false);
-        header.add(UiTheme.title("Credit Approval"), BorderLayout.WEST);
-        header.add(UiTheme.muted("Final approval generates the Application Form"), BorderLayout.EAST);
-        north.add(header, BorderLayout.NORTH);
+        north.add(UiTheme.pageHeader("Credit Approval", "Final approval generates the Application Form"), BorderLayout.NORTH);
 
         JPanel controls = new JPanel(new FlowLayout(FlowLayout.LEFT, 8, 4));
         controls.setOpaque(false);

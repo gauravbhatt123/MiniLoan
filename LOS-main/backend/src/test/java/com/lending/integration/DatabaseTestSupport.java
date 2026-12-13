@@ -39,6 +39,13 @@ final class DatabaseTestSupport {
         "loan_applications", "customers", "utility_runs"
     };
 
+    private static final String TEST_DB_URL =
+            "jdbc:mysql://localhost:3306/lending_test_db?createDatabaseIfNotExist=true";
+
+    static {
+        System.setProperty("db.url", TEST_DB_URL);
+    }
+
     private static int mobileCounter = 0;
 
     private DatabaseTestSupport() {

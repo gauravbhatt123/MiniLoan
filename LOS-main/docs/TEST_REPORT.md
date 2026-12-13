@@ -7,7 +7,9 @@
 | OS | Windows 11 |
 | JDK | Temurin OpenJDK 17.0.21.1+2 (portable, `%TEMP%\lombokenv`) |
 | Maven | Apache Maven 3.9.9 (portable) |
-| MySQL | **Not installed / not reachable** in this environment |
+| MySQL | MySQL Community Server 26.10 installed and running |
+| App DB | `lending_db` schema present; seed data optional |
+| Test DB | `lending_test_db` created automatically by the integration tests |
 | Project | `C:\Users\bhatt\Downloads\LOS-main\LOS-main` |
 
 ## Commands executed
@@ -22,29 +24,31 @@ java -Djava.awt.headless=true -jar target\mini-loan-origination.jar
 
 | Test Case | Expected Result | Actual Result | Status |
 |---|---|---|---|
-| Compile main + test sources | BUILD SUCCESS | `mvn clean package` completed; `target/mini-loan-origination.jar` produced (4.5 MB) | PASS |
+| Compile main + test sources | BUILD SUCCESS | `mvn clean package` completed; `target/mini-loan-origination.jar` produced | PASS |
 | Unit tests (EMI, FOIR, eligibility, validation, dates, CSV, scheduler maths) | All pass | `Tests run: 50, Failures: 0, Errors: 0, Skipped: 0` | PASS |
-| MySQL integration tests | Run against `lending_test_db` | Skipped: "database not available: Communications link failure" | NOT VERIFIED |
-| Jar launch without MySQL | Clear startup error and non-zero exit | Exit code 1; printed "Cannot use the database at jdbc:mysql://localhost:3306/lending_db ... Check that MySQL is running ..." | PASS |
-| Swing UI end-to-end (all screens, workflow, utilities, reports) | Functional desktop app | Not executed: requires MySQL and a display session | NOT VERIFIED |
-| Database-backed assignment scenarios (disbursement, rollback, alerts, CoreDataPush, reports, persistence) | Verified per `docs/test-cases.md` | Not re-executed here because MySQL is unavailable | NOT VERIFIED |
+| MySQL integration tests | Run against `lending_test_db` | `Tests run: 33, Failures: 0, Errors: 0, Skipped: 0` — workflow, disbursement, reports and utilities all executed against real MySQL | PASS |
+| Total suite | All tests pass | `Tests run: 83, Failures: 0, Errors: 0, Skipped: 0` | PASS |
+| Jar launch without MySQL | Clear startup error and non-zero exit | Exit code 1; printed "Cannot use the database ... Check that MySQL is running ..." | PASS |
+| `lending_db` connectivity | App DB reachable with configured credentials | Schema tables present; `customers`/`loan_applications` currently 0 rows until `sql\seed.sql` is run | PASS |
+| Swing UI end-to-end (all screens, workflow, utilities, reports) | Functional desktop app | Not interactively executed in this session; requires a display session and manual clicking | NOT VERIFIED |
+| UI screenshots | Capture each screen | Not captured yet | NOT VERIFIED |
 
-## Evidence notes
+## What the integration tests covered
 
-* `docs/test-cases.md` contains the detailed scenario catalogue and prior executed evidence for the
-  backend (83 tests on a Mac/MySQL environment). Those results are **not** claimed as re-run here.
-* `docs/REQUIREMENT_TRACEABILITY.md` marks every assignment requirement with the same PASS /
-  NOT VERIFIED distinction.
+`LoanWorkflowIntegrationTest` (13), `DisbursementIntegrationTest` (7), `ReportIntegrationTest` (7) and
+`UtilityIntegrationTest` (6) ran against a real MySQL `lending_test_db`. They verify customer creation
+and search, draft/edit rules, eligibility auto-reject, reviewer and credit-approval transitions,
+rejection reasons, one-time disbursement, duplicate reference rejection, controlled rollback,
+all six reports, overdue alerts without duplicates, CSV export and CoreDataPush → EXIT.
 
-## What still needs a MySQL-backed run
+## Issue found and fixed during verification
 
-1. `mvn test` with MySQL running → integration suite should execute (not skip).
-2. `java -jar target\mini-loan-origination.jar` with `sql\schema.sql`/`seed.sql` loaded → exercise all
-   Swing screens, workflow transitions, utilities and reports.
-3. Capture UI screenshots for the final submission package.
+`application-local.properties` was overriding the test `db.url`, so integration tests tried to reset
+the real `lending_db` and failed with "Refusing to reset non-test database". `DatabaseTestSupport`
+now pins `db.url` to `lending_test_db`, so tests can never touch the application database.
 
-## Honest limitation
+## Still to do on a machine with a display
 
-This environment had no JDK, Maven or MySQL initially. A portable JDK 17 and Maven 3.9.9 were downloaded
-to `%TEMP%` for verification. MySQL could not be installed/started here, so all database-dependent
-verification remains pending and is documented as NOT VERIFIED rather than fabricated.
+1. Run `java -jar target\mini-loan-origination.jar` with MySQL running.
+2. Exercise every Swing screen and capture screenshots for the submission package.
+3. Optionally load `sql\seed.sql` into `lending_db` for demo data.

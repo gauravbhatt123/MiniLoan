@@ -31,11 +31,7 @@ public class CustomerPanel extends UiPanel {
 
         JPanel north = new JPanel(new BorderLayout(10, 8));
         north.setOpaque(false);
-        JPanel header = new JPanel(new BorderLayout());
-        header.setOpaque(false);
-        header.add(UiTheme.title("Customer Management"), BorderLayout.WEST);
-        header.add(UiTheme.muted("All data is fictional/demo data"), BorderLayout.EAST);
-        north.add(header, BorderLayout.NORTH);
+        north.add(UiTheme.pageHeader("Customer Management", "Search and manage customer profiles"), BorderLayout.NORTH);
 
         JPanel controls = new JPanel(new FlowLayout(FlowLayout.LEFT, 8, 4));
         controls.setOpaque(false);

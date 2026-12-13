@@ -121,13 +121,13 @@ Both record each execution in `utility_runs` (idle 30-second polls are not logge
 
 ## Verification status in this environment
 
-* `mvn clean package` — **BUILD SUCCESS** (JDK 17.0.21.1, Maven 3.9.9).
-* `mvn test` — **50 unit tests passed**; 33 MySQL integration tests were **skipped** because no MySQL
-  server is reachable in this environment.
+* `mvn clean package` — **BUILD SUCCESS**.
+* `mvn test` — **83 tests passed, 0 failures**: 50 unit tests + 33 MySQL integration tests against
+  `lending_test_db` (workflow, disbursement, reports, utilities).
 * `java -jar target/mini-loan-origination.jar` — verified the jar starts, loads config and reports a
   clear database-connection error when MySQL is absent.
-* Full database-backed UI verification requires MySQL; see `docs/TEST_REPORT.md` for what was and was
-  not executed here.
+* Interactive Swing verification and screenshots still need a display session; see
+  `docs/TEST_REPORT.md` for exactly what was and was not executed.
 
 ## Documentation
 

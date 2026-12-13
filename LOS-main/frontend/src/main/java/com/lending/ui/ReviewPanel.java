@@ -23,11 +23,7 @@ public class ReviewPanel extends UiPanel {
 
         JPanel north = new JPanel(new BorderLayout(10, 8));
         north.setOpaque(false);
-        JPanel header = new JPanel(new BorderLayout());
-        header.setOpaque(false);
-        header.add(UiTheme.title("Credit Review"), BorderLayout.WEST);
-        header.add(UiTheme.muted("UNDER_REVIEW applications awaiting a reviewer decision"), BorderLayout.EAST);
-        north.add(header, BorderLayout.NORTH);
+        north.add(UiTheme.pageHeader("Credit Review", "UNDER_REVIEW applications awaiting a reviewer decision"), BorderLayout.NORTH);
 
         JPanel controls = new JPanel(new FlowLayout(FlowLayout.LEFT, 8, 4));
         controls.setOpaque(false);

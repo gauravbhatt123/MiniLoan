@@ -41,11 +41,7 @@ public class ApplicationPanel extends UiPanel {
 
         JPanel north = new JPanel(new BorderLayout(10, 8));
         north.setOpaque(false);
-        JPanel header = new JPanel(new BorderLayout());
-        header.setOpaque(false);
-        header.add(UiTheme.title("Loan Applications"), BorderLayout.WEST);
-        header.add(UiTheme.muted("Search, edit DRAFT applications and submit them"), BorderLayout.EAST);
-        north.add(header, BorderLayout.NORTH);
+        north.add(UiTheme.pageHeader("Loan Applications", "Search, edit drafts and submit applications"), BorderLayout.NORTH);
 
         JPanel controls = new JPanel(new FlowLayout(FlowLayout.LEFT, 8, 4));
         controls.setOpaque(false);
@@ -94,7 +90,7 @@ public class ApplicationPanel extends UiPanel {
         LoanProduct product = "ALL".equals(productFilter.getSelectedItem()) ? null
                 : LoanProduct.valueOf((String) productFilter.getSelectedItem());
         Long customerId = parseCustomerId();
-        if (customerId == Long.MIN_VALUE) {
+        if (customerId != null && customerId == Long.MIN_VALUE) {
             resultLabel.setText("Customer ID filter must be a whole number.");
             return;
         }

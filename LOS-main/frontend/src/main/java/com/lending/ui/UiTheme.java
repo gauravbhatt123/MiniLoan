@@ -1,5 +1,6 @@
 package com.lending.ui;
 
+import com.lending.model.ApplicationStatus;
 import com.lending.util.CurrencyFormatter;
 
 import javax.swing.BorderFactory;
@@ -9,6 +10,7 @@ import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JTable;
 import javax.swing.table.DefaultTableCellRenderer;
+import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.Component;
 import java.awt.Dimension;
@@ -49,12 +51,33 @@ public final class UiTheme {
     }
 
     public static JPanel card() {
+        return card(14);
+    }
+
+    public static JPanel card(int padding) {
         JPanel panel = new JPanel(new java.awt.BorderLayout());
         panel.setBackground(CARD);
         panel.setBorder(BorderFactory.createCompoundBorder(
-                BorderFactory.createLineBorder(new Color(226, 232, 240)),
-                BorderFactory.createEmptyBorder(14, 14, 14, 14)));
+                BorderFactory.createLineBorder(BORDER),
+                BorderFactory.createEmptyBorder(padding, padding, padding, padding)));
         return panel;
+    }
+
+    public static JPanel pageHeader(String titleText, String subtitleText) {
+        JPanel header = new JPanel(new BorderLayout());
+        header.setOpaque(false);
+        header.add(title(titleText), BorderLayout.WEST);
+        if (subtitleText != null && !subtitleText.isBlank()) {
+            header.add(muted(subtitleText), BorderLayout.EAST);
+        }
+        return header;
+    }
+
+    public static JLabel label(String text) {
+        JLabel label = new JLabel(text);
+        label.setFont(FONT);
+        label.setForeground(TEXT);
+        return label;
     }
 
     public static JLabel title(String text) {
@@ -92,6 +115,15 @@ public final class UiTheme {
     public static JButton button(String text) {
         JButton button = new JButton(text);
         button.setFont(FONT);
+        button.setForeground(TEXT);
+        button.setBackground(CARD);
+        button.setBorder(BorderFactory.createCompoundBorder(
+                BorderFactory.createLineBorder(BORDER),
+                BorderFactory.createEmptyBorder(7, 14, 7, 14)));
+        button.setMargin(new java.awt.Insets(0, 0, 0, 0));
+        button.setContentAreaFilled(true);
+        button.setOpaque(true);
+        button.setBorderPainted(true);
         button.setFocusPainted(false);
         button.setCursor(java.awt.Cursor.getPredefinedCursor(java.awt.Cursor.HAND_CURSOR));
         return button;
@@ -101,15 +133,32 @@ public final class UiTheme {
         JButton button = button(text);
         button.setBackground(ACCENT);
         button.setForeground(Color.WHITE);
-        button.setOpaque(true);
-        button.setBorderPainted(false);
+        button.setBorder(BorderFactory.createCompoundBorder(
+                BorderFactory.createLineBorder(ACCENT),
+                BorderFactory.createEmptyBorder(7, 14, 7, 14)));
         return button;
     }
 
     public static JButton dangerButton(String text) {
         JButton button = button(text);
         button.setForeground(DANGER);
+        button.setBorder(BorderFactory.createCompoundBorder(
+                BorderFactory.createLineBorder(new Color(254, 202, 202)),
+                BorderFactory.createEmptyBorder(7, 14, 7, 14)));
         return button;
+    }
+
+    public static Color statusColor(ApplicationStatus status) {
+        return switch (status) {
+            case DRAFT -> new Color(107, 114, 128);
+            case UNDER_REVIEW -> WARNING;
+            case CREDIT_APPROVAL -> new Color(37, 99, 235);
+            case APPROVED -> SUCCESS;
+            case REJECTED -> DANGER;
+            case DISBURSED -> new Color(8, 145, 178);
+            case CORE_BANKING_PUSH -> new Color(124, 58, 237);
+            case EXIT -> new Color(22, 101, 52);
+        };
     }
 
     public static JTable table(ObjectTableModel model) {
@@ -119,6 +168,11 @@ public final class UiTheme {
         table.setShowGrid(false);
         table.setIntercellSpacing(new Dimension(0, 0));
         table.setSelectionMode(javax.swing.ListSelectionModel.SINGLE_SELECTION);
+        table.setBackground(Color.WHITE);
+        table.setGridColor(BORDER);
+        table.setSelectionBackground(new Color(219, 234, 254));
+        table.setSelectionForeground(TEXT);
+        table.setFillsViewportHeight(true);
         table.getTableHeader().setFont(new Font("Segoe UI", Font.BOLD, 12));
         table.getTableHeader().setBackground(new Color(248, 250, 252));
         table.getTableHeader().setForeground(TEXT);

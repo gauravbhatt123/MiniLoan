@@ -1,6 +1,5 @@
 package com.lending.ui;
 
-import com.lending.util.AppConfig;
 import com.lending.util.BusinessDateUtil;
 
 import javax.swing.JButton;
@@ -28,9 +27,10 @@ public class MainFrame extends JFrame {
     public MainFrame(UiServices services) {
         super("Mini Loan Origination System");
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        setMinimumSize(new Dimension(1180, 720));
-        setSize(1360, 820);
+        setMinimumSize(new Dimension(1240, 760));
+        setSize(1440, 860);
         setLocationRelativeTo(null);
+        content.setBackground(UiTheme.BACKGROUND);
 
         add(buildNavigation(services), BorderLayout.WEST);
         add(content, BorderLayout.CENTER);
@@ -95,6 +95,8 @@ public class MainFrame extends JFrame {
         button.setFont(new Font(Font.SANS_SERIF, Font.PLAIN, 14));
         button.setForeground(Color.WHITE);
         button.setBackground(UiTheme.NAV_BACKGROUND);
+        button.setContentAreaFilled(true);
+        button.setOpaque(true);
         button.setBorder(javax.swing.BorderFactory.createCompoundBorder(
                 javax.swing.BorderFactory.createMatteBorder(0, 3, 0, 0, UiTheme.NAV_ACCENT),
                 javax.swing.BorderFactory.createEmptyBorder(10, 12, 10, 12)));
@@ -138,7 +140,7 @@ public class MainFrame extends JFrame {
                 + "   |   Utilities: daily overdue review, periodic CoreDataPush");
         left.setBorder(javax.swing.BorderFactory.createEmptyBorder(6, 14, 6, 14));
         bar.add(left, BorderLayout.WEST);
-        JLabel right = UiTheme.muted("DB: " + AppConfig.getString("db.url"));
+        JLabel right = UiTheme.muted("Ready");
         right.setBorder(javax.swing.BorderFactory.createEmptyBorder(6, 14, 6, 14));
         bar.add(right, BorderLayout.EAST);
         return bar;

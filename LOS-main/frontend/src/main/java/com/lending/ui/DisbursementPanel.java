@@ -23,11 +23,7 @@ public class DisbursementPanel extends UiPanel {
 
         JPanel north = new JPanel(new BorderLayout(10, 8));
         north.setOpaque(false);
-        JPanel header = new JPanel(new BorderLayout());
-        header.setOpaque(false);
-        header.add(UiTheme.title("Disbursement"), BorderLayout.WEST);
-        header.add(UiTheme.muted("APPROVED applications ready for one-time disbursement"), BorderLayout.EAST);
-        north.add(header, BorderLayout.NORTH);
+        north.add(UiTheme.pageHeader("Disbursement", "APPROVED applications ready for one-time disbursement"), BorderLayout.NORTH);
 
         JPanel controls = new JPanel(new FlowLayout(FlowLayout.LEFT, 8, 4));
         controls.setOpaque(false);
